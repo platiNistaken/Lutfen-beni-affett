@@ -1,0 +1,168 @@
+!doctype html
+html lang=tr
+head
+  meta charset=utf-8 
+  meta name=viewport content=width=device-width,initial-scale=1 
+  titleEvet  Hayır Butonları — Demotitle
+  style
+    root{--btn-w180px;--btn-h64px}
+    html,body{height100%;margin0;font-familyInter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+    .wrap{
+      height100%;displayflex;align-itemscenter;justify-contentcenter;backgroundlinear-gradient(180deg,#0f172a,#071028);
+      flex-direction column;
+      text-align center;
+      overflow hidden;
+    }
+    h1{
+      colorwhite;
+      font-size clamp(22px,4vw,36px);
+      margin-bottom 32px;
+      font-weight600;
+    }
+    .container{
+      displayflex;gap28px;align-itemscenter;justify-contentcenter;
+      width min(90vw,900px);
+      padding24px;
+    }
+    button{
+      --w var(--btn-w);
+      --h var(--btn-h);
+      widthvar(--w);
+      heightvar(--h);
+      border-radius14px;
+      border0;cursorpointer;font-weight700;font-size20px;letter-spacing0.6px;
+      box-shadow 0 8px 24px rgba(2,6,23,0.6), inset 0 -2px 0 rgba(255,255,255,0.02);
+      transition all 400ms cubic-bezier(.2,.9,.2,1);
+      transform-origincenter center;
+    }
+    .evet{
+      background linear-gradient(180deg,#10b981,#059669);
+      colorwhite; 
+    }
+    .hayir{
+      background linear-gradient(180deg,#ef4444,#dc2626);
+      colorwhite;
+    }
+    .fullscreen {
+      position fixed !important;
+      left 0 !important;
+      top 0 !important;
+      width 100vw !important;
+      height 100vh !important;
+      border-radius 0 !important;
+      z-index 9999 !important;
+      displayflex;align-itemscenter;justify-contentcenter;
+      font-size clamp(22px, 5vw, 48px) !important;
+      transition all 600ms cubic-bezier(.2,.9,.2,1) !important;
+    }
+    .hint{
+      position absolute; bottom24px; width100%; text-aligncenter; colorrgba(255,255,255,0.6); font-size14px;
+    }
+    .stitch{
+      position fixed;
+      width 200px;
+      height 200px;
+      background url('httpsi.imgur.com6y1NfEe.png') no-repeat centercontain;
+      top 50%;
+      left 50%;
+      transform translate(-50%, -50%) scale(0);
+      z-index 9999;
+      animation stitchAnim 1s ease-out forwards;
+      pointer-events none;
+    }
+
+    @keyframes stitchAnim {
+      0% { transform translate(-50%, -50%) scale(0); opacity 0; }
+      50% { transform translate(-50%, -50%) scale(1.2); opacity 1; }
+      100% { transform translate(-50%, -50%) scale(1); opacity 1; }
+    }
+  style
+head
+body
+  div class=wrap
+    h1Beni affeder misin lütfenh1
+    div class=container id=container
+      button id=evet class=evet aria-label=EvetEvetbutton
+      button id=hayir class=hayir aria-label=HayırHayırbutton
+    div
+    div class=hintHayır'a her bastığında strongEvetstrong butonu 2× büyüyecek. Ekranı kaplayınca evete bas.div
+  div
+
+  script
+    (function(){
+      const evet = document.getElementById('evet');
+      const hayir = document.getElementById('hayir');
+      const container = document.getElementById('container');
+
+      let scale = 1;
+      let isFullscreen = false;
+
+      function applyScale() {
+        evet.style.transform = `scale(${scale})`;
+      }
+
+      function coversViewport() {
+        const rect = evet.getBoundingClientRect();
+        return rect.width = window.innerWidth - 1  rect.height = window.innerHeight - 1;
+      }
+
+      hayir.addEventListener('click', () = {
+        if (isFullscreen) return;
+        scale = scale  2;
+        applyScale();
+        setTimeout(() = {
+          if (coversViewport()) {
+            makeFullscreenEvet();
+          } else {
+            container.scrollIntoView({behavior'smooth',block'center'});
+          }
+        }, 420);
+      });
+
+      function makeFullscreenEvet(){
+        isFullscreen = true;
+        evet.classList.add('fullscreen');
+        evet.style.transform = '';
+        hayir.style.opacity = '0';
+        hayir.style.pointerEvents = 'none';
+      }
+
+      evet.addEventListener('click', () = {
+        if (!isFullscreen) {
+          evet.animate([
+            { transform `scale(${scale})` },
+            { transform `scale(${scale  0.92})` },
+            { transform `scale(${scale})` }
+          ], { duration 220, easing 'ease-out' });
+          return;
+        }
+        fireStitch();
+        setTimeout(()={
+          evet.textContent = 'Tamam 🎉';
+        }, 900);
+      });
+
+      function fireStitch(){
+        const stitch = document.createElement('div');
+        stitch.className = 'stitch';
+        document.body.appendChild(stitch);
+        setTimeout(()=stitch.remove(),1200);
+      }
+
+      hayir.addEventListener('keydown', (e)={ if(e.key==='Enter'  e.key===' ') { e.preventDefault(); hayir.click(); }});
+      evet.addEventListener('keydown', (e)={ if(e.key==='Enter'  e.key===' ') { e.preventDefault(); evet.click(); }});
+
+      function adaptSize(){
+        const vw = Math.min(window.innerWidth,1200);
+        const baseW = Math.max(120, Math.min(220, vw  0.18));
+        const baseH = Math.max(48, Math.min(84, vw  0.06));
+        document.documentElement.style.setProperty('--btn-w', baseW + 'px');
+        document.documentElement.style.setProperty('--btn-h', baseH + 'px');
+      }
+      window.addEventListener('resize', adaptSize);
+      adaptSize();
+
+    })();
+  script
+body
+html
